@@ -1,0 +1,1087 @@
+{
+  "base": "http://localhost:8000",
+  "email": "smoke-1784158934@example.com",
+  "summary": {
+    "total": 36,
+    "passed": 36,
+    "failed": 0
+  },
+  "failures": [],
+  "results": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "ok": true,
+      "expected": [
+        200,
+        404
+      ],
+      "note": "health",
+      "ms": 10.3,
+      "body": {
+        "status": "ok"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/auth/signup",
+      "status": 200,
+      "ok": true,
+      "expected": [
+        200
+      ],
+      "note": "signup",
+      "ms": 382.5,
+      "body": {
+        "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo3LCJ0ZW5hbnRfaWQiOjcsImV4cCI6MTc4NDI0NTMzNH0.a7t3HB4JyFN_lDMBvc_Hfu-tttt9D2UXXduM58R-5NE",
+        "token_type": "bearer"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "ok": true,
+      "expected": [
+        200
+      ],
+      "note": "login",
+      "ms": 325.1,
+      "body": {
+        "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo3LCJ0ZW5hbnRfaWQiOjcsImV4cCI6MTc4NDI0NTMzNX0.nQHEpIojwq5Wr5pG6alzCePJr3z2RKvt8b4a1nLu-cU",
+        "token_type": "bearer"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/auth/me",
+      "status": 200,
+      "ok": true,
+      "expected": [
+        200
+      ],
+      "note": "me",
+      "ms": 62.4,
+      "body": {
+        "user_id": 7,
+        "email": "smoke-1784158934@example.com",
+        "tenant_id": 7,
+        "tenant_name": "Smoke Tenant 1784158934",
+        "crm_connected": true
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/crm/status",
+      "status": 200,
+      "ok": true,
+      "expected": [
+        200
+      ],
+      "note": "crm_status",
+      "ms": 83.9,
+      "body": {
+        "connected": true,
+        "provider": "hubspot_private_app",
+        "portal_id": null,
+        "connected_at": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/crm/contacts",
+      "status": 200,
+      "ok": true,
+      "expected": [
+        200,
+        403
+      ],
+      "note": "crm_contacts",
+      "ms": 72.1,
+      "body": {
+        "total": 0,
+        "offset": 0,
+        "limit": 50,
+        "contacts": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/crm/hubspot/authorize",
+      "status": 422,
+      "ok": true,
+      "expected": [
+        302,
+        422,
+        500
+      ],
+      "note": "crm_authorize_redirect_or_config",
+      "ms": 60.1,
+      "body": {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "HUBSPOT_CLIENT_ID is not configured"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/crm/hubspot/callback",
+      "status": 422,
+      "ok": true,
+      "expected": [
+        401,
+        422
+      ],
+      "note": "crm_callback_missing_params",
+      "ms": 55.9,
+      "body": {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "Missing OAuth code or state"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/crm/hubspot/webhook",
+      "status": 401,
+      "ok": true,
+      "expected": [
+        401,
+        422
+      ],
+      "note": "crm_webhook_bad_sig",
+      "ms": 88.8,
+      "body": {
+        "error": {
+          "code": "AUTHENTICATION_ERROR",
+          "message": "Invalid HubSpot webhook signature"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/pipelines",
+      "status": 200,
+      "ok": true,
+      "expected": [
+        200
+      ],
+      "note": "list_pipelines",
+      "ms": 75.3,
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/tenant/quota",
+      "status": 200,
+      "ok": true,
+      "expected": [
+        200
+      ],
+      "note": "tenant_quota",
+      "ms": 71.4,
+      "body": {
+        "runs_today": 0,
+        "daily_limit": 100,
+        "daily_remaining": 100,
+        "concurrent_active": 0,
+        "concurrent_limit": 5,
+        "runs_this_month": 0,
+        "monthly_limit": null,
+        "note": "Monthly limits are not enforced yet; daily + concurrent apply."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/pipelines",
+      "status": 201,
+      "ok": true,
+      "expected": [
+        201,
+        403,
+        429
+      ],
+      "note": "create_pipeline",
+      "ms": 388.1,
+      "body": {
+        "id": 7,
+        "status": "pending",
+        "icp_input": {
+          "industry": "yoga studios",
+          "company_size": "1-50",
+          "location": "Austin",
+          "keywords": [
+            "yoga"
+          ],
+          "target_count": 5,
+          "force_empty_candidates": false
+        },
+        "created_at": "2026-07-15T23:42:15.748978Z",
+        "completed_at": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/pipelines/7",
+      "status": 200,
+      "ok": true,
+      "expected": [
+        200
+      ],
+      "note": "get_pipeline",
+      "ms": 75.7,
+      "body": {
+        "id": 7,
+        "status": "pending",
+        "icp_input": {
+          "industry": "yoga studios",
+          "keywords": [
+            "yoga"
+          ],
+          "location": "Austin",
+          "company_size": "1-50",
+          "target_count": 5,
+          "force_empty_candidates": false
+        },
+        "created_at": "2026-07-15T23:42:15.748978Z",
+        "completed_at": null,
+        "agent_steps": [
+          {
+            "id": 31,
+            "agent_name": "discovery",
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "error_message": null
+          },
+          {
+            "id": 32,
+            "agent_name": "enrichment",
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "error_message": null
+          },
+          {
+            "id": 33,
+            "agent_name": "qualification",
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "error_message": null
+          },
+          {
+            "id": 34,
+            "agent_name": "personalization",
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "error_message": null
+          },
+          {
+            "id": 35,
+            "agent_name": "outreach",
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "error_message": null
+          }
+        ],
+        "leads": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/pipelines/7/cost",
+      "status": 200,
+      "ok": true,
+      "expected": [
+        200
+      ],
+      "note": "pipeline_cost",
+      "ms": 72.0,
+      "body": {
+        "pipeline_run_id": 7,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "calls": 0,
+        "estimated_usd": 0.0
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/pipelines/7/leads",
+      "status": 200,
+      "ok": true,
+      "expected": [
+        200
+      ],
+      "note": "list_leads",
+      "ms": 71.8,
+      "body": []
+    },
+    {
+      "method": "POST",
+      "path": "/pipelines/7/cancel",
+      "status": 200,
+      "ok": true,
+      "expected": [
+        200,
+        422
+      ],
+      "note": "cancel_pipeline",
+      "ms": 88.0,
+      "body": {
+        "id": 7,
+        "status": "cancelled",
+        "icp_input": {
+          "industry": "yoga studios",
+          "keywords": [
+            "yoga"
+          ],
+          "location": "Austin",
+          "company_size": "1-50",
+          "target_count": 5,
+          "force_empty_candidates": false
+        },
+        "created_at": "2026-07-15T23:42:15.748978Z",
+        "completed_at": "2026-07-15T23:42:16.316242Z"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/voice/capabilities",
+      "status": 200,
+      "ok": true,
+      "expected": [
+        200
+      ],
+      "note": "voice_capabilities",
+      "ms": 45.1,
+      "body": {
+        "capabilities": [
+          {
+            "key": "run_pipeline",
+            "description": "Starts a new lead-gen pipeline run for a given ICP",
+            "trigger_examples": [
+              "find me leads",
+              "search for companies",
+              "run a new pipeline"
+            ]
+          },
+          {
+            "key": "check_pipeline_status",
+            "description": "Checks the status and details of a pipeline run",
+            "trigger_examples": [
+              "how's my pipeline",
+              "check pipeline status",
+              "what's the status of my run"
+            ]
+          },
+          {
+            "key": "list_recent_pipelines",
+            "description": "Lists recent pipeline runs for the tenant",
+            "trigger_examples": [
+              "list my pipelines",
+              "show recent runs",
+              "what pipelines have I run"
+            ]
+          },
+          {
+            "key": "cancel_pipeline",
+            "description": "Cancels an in-progress pipeline run",
+            "trigger_examples": [
+              "cancel my pipeline",
+              "stop the current run",
+              "abort pipeline"
+            ]
+          },
+          {
+            "key": "stream_pipeline_progress",
+            "description": "Opens a live progress stream for a pipeline run",
+            "trigger_examples": [
+              "stream pipeline progress",
+              "watch the run live",
+              "follow pipeline updates"
+            ]
+          },
+          {
+            "key": "read_top_leads",
+            "description": "Reads top leads for a pipeline sorted by fit score",
+            "trigger_examples": [
+              "read my top leads",
+              "who are the best leads",
+              "list leads by score"
+            ]
+          },
+          {
+            "key": "filter_leads_by_flag",
+            "description": "Filters pipeline leads by green, yellow, or red flag",
+            "trigger_examples": [
+              "show green leads",
+              "filter yellow leads",
+              "only red flags"
+            ]
+          },
+          {
+            "key": "get_lead_detail",
+            "description": "Gets full detail for a single lead",
+            "trigger_examples": [
+              "tell me about this lead",
+              "lead details",
+              "open lead"
+            ]
+          },
+          {
+            "key": "reenrich_lead",
+            "description": "Re-runs enrichment for a single lead",
+            "trigger_examples": [
+              "reenrich this lead",
+              "refresh enrichment",
+              "run atlas again on this company"
+            ]
+          },
+          {
+            "key": "export_csv",
+            "description": "Exports pipeline leads as a CSV file",
+            "trigger_examples": [
+              "export to csv",
+              "download leads spreadsheet",
+              "give me a csv"
+            ]
+          },
+          {
+            "key": "export_to_crm",
+            "description": "Pushes completed pipeline leads into the CRM",
+            "trigger_examples": [
+              "export to crm",
+              "push leads to hubspot",
+              "send leads to crm"
+            ]
+          },
+          {
+            "key": "get_pipeline_cost",
+            "description": "Reports LLM/token cost for a pipeline run",
+            "trigger_examples": [
+              "how much did this run cost",
+              "pipeline cost",
+              "token spend"
+            ]
+          },
+          {
+            "key": "check_quota_status",
+            "description": "Reports tenant pipeline quota usage against rate limits",
+            "trigger_examples": [
+              "how's my quota",
+              "how many runs do I have left",
+              "rate limit status"
+            ]
+          },
+          {
+            "key": "list_command_history",
+            "description": "Lists recent Compass voice commands for this tenant",
+            "trigger_examples": [
+              "what did I ask before",
+              "command history",
+              "show past voice commands"
+            ]
+          },
+          {
+            "key": "list_capabilities",
+            "description": "Lists what Compass can do from the live capability registry",
+            "trigger_examples": [
+              "what can you do",
+              "what can you do compass",
+              "list your capabilities",
+              "help"
+            ]
+          }
+        ],
+        "spoken": "I can help with: run_pipeline: Starts a new lead-gen pipeline run for a given ICP (e.g. find me leads, search for companies); check_pipeline_status: Checks the status and details of a pipeline run (e.g. how's my pipeline, check pipeline status); list_recent_pipelines: Lists recent pipeline runs for the tenant (e.g. list my pipelines, show recent runs); cancel_pipeline: Cancels an in-progress pipeline run (e.g. cancel my pipeline, stop the current run); stream_pipeline_progress: Opens a live progress stream for a pipeline run (e.g. stream pipeline progress, watch the run live); read_top_leads: Reads top leads for a pipeline sorted by fit score (e.g. read my top leads, who are the best leads); filter_leads_by_flag: Filters pipeline leads by green, yellow, or red flag (e.g. show green leads, filter yellow leads); get_lead_detail: Gets full detail for a single lead (e.g. tell me about this lead, lead details); reenrich_lead: Re-runs enrichment for a single lead (e.g. reenrich this lead, refresh enrichment); export_csv: Exports pipeline leads as a CSV file (e.g. export to csv, download leads spreadsheet); export_to_crm: Pushes completed pipeline leads into the CRM (e.g. export to crm, push leads to hubspot); get_pipeline_cost: Reports LLM/token cost for a pipeline run (e.g. how much did this run cost, pipeline cost); check_quota_status: Reports tenant pipeline quota usage against rate limits (e.g. how's my quota, how many runs do I have left); list_command_history: Lists recent Compass voice commands for this tenant (e.g. what did I ask before, command history); list_capabilities: Lists what Compass can do from the live capability registry (e.g. what can you do, what can you do compass)"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/voice/intent",
+      "status": 200,
+      "ok": true,
+      "expected": [
+        200,
+        502
+      ],
+      "note": "voice_intent",
+      "ms": 4994.2,
+      "body": {
+        "industry": "SaaS",
+        "company_size": "10-50",
+        "location": "Austin",
+        "keywords": [],
+        "target_count": 10,
+        "confidence": 0.9,
+        "missing_fields": [
+          "keywords"
+        ],
+        "clarifying_question": "I still need keywords. Can you share those details?"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/voice/compass/command",
+      "status": 200,
+      "ok": true,
+      "expected": [
+        200,
+        403,
+        422,
+        502
+      ],
+      "note": "compass:list_recent_pipelines",
+      "ms": 1315.3,
+      "body": {
+        "spoken_reply": "Sir, pulling your recent runs. Recent runs: #7 (cancelled).",
+        "status": "completed",
+        "pipeline_run_id": null,
+        "command_id": 18
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/voice/compass/audio/18",
+      "status": 404,
+      "ok": true,
+      "expected": [
+        200,
+        404,
+        502
+      ],
+      "note": "compass_audio:list_recent_pipelines",
+      "ms": 20.4,
+      "body": {
+        "error": {
+          "code": "NOT_FOUND",
+          "message": "Compass command audio not found"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/voice/compass/command",
+      "status": 200,
+      "ok": true,
+      "expected": [
+        200,
+        403,
+        422,
+        502
+      ],
+      "note": "compass:check_quota_status",
+      "ms": 1667.7,
+      "body": {
+        "spoken_reply": "Sir, checking your quota. You've used 1 of 100 runs today; 0 concurrent active.",
+        "status": "completed",
+        "pipeline_run_id": null,
+        "command_id": 19
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/voice/compass/audio/19",
+      "status": 404,
+      "ok": true,
+      "expected": [
+        200,
+        404,
+        502
+      ],
+      "note": "compass_audio:check_quota_status",
+      "ms": 14.6,
+      "body": {
+        "error": {
+          "code": "NOT_FOUND",
+          "message": "Compass command audio not found"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/voice/compass/command",
+      "status": 200,
+      "ok": true,
+      "expected": [
+        200,
+        403,
+        422,
+        502
+      ],
+      "note": "compass:list_capabilities",
+      "ms": 1596.8,
+      "body": {
+        "spoken_reply": "Sir, here's what I can do. I can help with: run_pipeline: Starts a new lead-gen pipeline run for a given ICP (e.g. find me leads, search for companies); check_pipeline_status: Checks the status and details of a pipeline run (e.g. how's my pipeline, check pipeline status); list_recent_pipelines: Lists recent pipeline runs for the tenant (e.g. list my pipelines, show recent runs); cancel_pipeline: Cancels an in-progress pipeline run (e.g. cancel my pipeline, stop the current run); stream_pipeline_progress: Opens a live progress stream for a pipeline run (e.g. stream pipeline progress, watch the run live); read_top_leads: Reads top leads for a pipeline sorted by fit score (e.g. read my top leads, who are the best leads); filter_leads_by_flag: Filters pipeline leads by green, yellow, or red flag (e.g. show green leads, filter yellow leads); get_lead_detail: Gets full detail for a single lead (e.g. tell me about this lead, lead details); reenrich_lead: Re-runs enrichment for a single lead (e.g. reenrich this lead, refresh enrichment); export_csv: Exports pipeline leads as a CSV file (e.g. export to csv, download leads spreadsheet); export_to_crm: Pushes completed pipeline leads into the CRM (e.g. export to crm, push leads to hubspot); get_pipeline_cost: Reports LLM/token cost for a pipeline run (e.g. how much did this run cost, pipeline cost); check_quota_status: Reports tenant pipeline quota usage against rate limits (e.g. how's my quota, how many runs do I have left); list_command_history: Lists recent Compass voice commands for this tenant (e.g. what did I ask before, command history); list_capabilities: Lists what Compass can do from the live capability registry (e.g. what can you do, what can you do compass)",
+        "status": "completed",
+        "pipeline_run_id": null,
+        "command_id": 20
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/voice/compass/audio/20",
+      "status": 404,
+      "ok": true,
+      "expected": [
+        200,
+        404,
+        502
+      ],
+      "note": "compass_audio:list_capabilities",
+      "ms": 20.1,
+      "body": {
+        "error": {
+          "code": "NOT_FOUND",
+          "message": "Compass command audio not found"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/voice/compass/command",
+      "status": 200,
+      "ok": true,
+      "expected": [
+        200,
+        403,
+        422,
+        502
+      ],
+      "note": "compass:list_command_history",
+      "ms": 1702.2,
+      "body": {
+        "spoken_reply": "Sir, pulling your command history. Recent commands: list_command_history (dispatched); list_capabilities (completed); check_quota_status (completed); list_recent_pipelines (completed)",
+        "status": "completed",
+        "pipeline_run_id": null,
+        "command_id": 21
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/voice/compass/audio/21",
+      "status": 404,
+      "ok": true,
+      "expected": [
+        200,
+        404,
+        502
+      ],
+      "note": "compass_audio:list_command_history",
+      "ms": 16.2,
+      "body": {
+        "error": {
+          "code": "NOT_FOUND",
+          "message": "Compass command audio not found"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/voice/compass/command",
+      "status": 200,
+      "ok": true,
+      "expected": [
+        200,
+        403,
+        422,
+        502
+      ],
+      "note": "compass:run_pipeline",
+      "ms": 1602.2,
+      "body": {
+        "spoken_reply": "Sir, on it \u2014 starting the lead search now.",
+        "status": "in_progress",
+        "pipeline_run_id": "8",
+        "command_id": 22
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/voice/compass/audio/22",
+      "status": 404,
+      "ok": true,
+      "expected": [
+        200,
+        404,
+        502
+      ],
+      "note": "compass_audio:run_pipeline",
+      "ms": 19.9,
+      "body": {
+        "error": {
+          "code": "NOT_FOUND",
+          "message": "Compass command audio not found"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/voice/compass/command",
+      "status": 200,
+      "ok": true,
+      "expected": [
+        200,
+        403,
+        422,
+        502
+      ],
+      "note": "compass:check_pipeline_status",
+      "ms": 1359.2,
+      "body": {
+        "spoken_reply": "Sir, I can run check pipeline status, but I still need pipeline_id. Could you provide that?",
+        "status": "received",
+        "pipeline_run_id": null,
+        "command_id": 23
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/voice/compass/audio/23",
+      "status": 404,
+      "ok": true,
+      "expected": [
+        200,
+        404,
+        502
+      ],
+      "note": "compass_audio:check_pipeline_status",
+      "ms": 16.9,
+      "body": {
+        "error": {
+          "code": "NOT_FOUND",
+          "message": "Compass command audio not found"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/voice/compass/command",
+      "status": 200,
+      "ok": true,
+      "expected": [
+        200,
+        403,
+        422,
+        502
+      ],
+      "note": "compass:read_top_leads",
+      "ms": 1634.7,
+      "body": {
+        "spoken_reply": "Sir, I can run read top leads, but I still need pipeline_id. Could you provide that?",
+        "status": "received",
+        "pipeline_run_id": null,
+        "command_id": 24
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/voice/compass/audio/24",
+      "status": 404,
+      "ok": true,
+      "expected": [
+        200,
+        404,
+        502
+      ],
+      "note": "compass_audio:read_top_leads",
+      "ms": 14.5,
+      "body": {
+        "error": {
+          "code": "NOT_FOUND",
+          "message": "Compass command audio not found"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/voice/compass/command",
+      "status": 200,
+      "ok": true,
+      "expected": [
+        200,
+        403,
+        422,
+        502
+      ],
+      "note": "compass:get_pipeline_cost",
+      "ms": 1532.8,
+      "body": {
+        "spoken_reply": "Sir, I can run get pipeline cost, but I still need pipeline_id. Could you provide that?",
+        "status": "received",
+        "pipeline_run_id": null,
+        "command_id": 25
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/voice/compass/audio/25",
+      "status": 404,
+      "ok": true,
+      "expected": [
+        200,
+        404,
+        502
+      ],
+      "note": "compass_audio:get_pipeline_cost",
+      "ms": 16.8,
+      "body": {
+        "error": {
+          "code": "NOT_FOUND",
+          "message": "Compass command audio not found"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/voice/commands?limit=50",
+      "status": 200,
+      "ok": true,
+      "expected": [
+        200
+      ],
+      "note": "voice_command_history",
+      "ms": 20.1,
+      "body": {
+        "commands": [
+          {
+            "id": 25,
+            "transcript": "how much did pipeline 7 cost",
+            "matched_capability": "get_pipeline_cost",
+            "status": "received",
+            "pipeline_run_id": null,
+            "created_at": "2026-07-15T23:42:40.875790Z",
+            "completed_at": null,
+            "status_history": [
+              {
+                "at": "2026-07-15T23:42:40.875615+00:00",
+                "status": "received"
+              },
+              {
+                "at": "2026-07-15T23:42:42.304717+00:00",
+                "status": "received"
+              }
+            ]
+          },
+          {
+            "id": 24,
+            "transcript": "read top leads for pipeline 7",
+            "matched_capability": "read_top_leads",
+            "status": "received",
+            "pipeline_run_id": null,
+            "created_at": "2026-07-15T23:42:38.024840Z",
+            "completed_at": null,
+            "status_history": [
+              {
+                "at": "2026-07-15T23:42:38.024739+00:00",
+                "status": "received"
+              },
+              {
+                "at": "2026-07-15T23:42:39.557931+00:00",
+                "status": "received"
+              }
+            ]
+          },
+          {
+            "id": 23,
+            "transcript": "check status of pipeline 7",
+            "matched_capability": "check_pipeline_status",
+            "status": "received",
+            "pipeline_run_id": null,
+            "created_at": "2026-07-15T23:42:35.447778Z",
+            "completed_at": null,
+            "status_history": [
+              {
+                "at": "2026-07-15T23:42:35.447680+00:00",
+                "status": "received"
+              },
+              {
+                "at": "2026-07-15T23:42:36.699005+00:00",
+                "status": "received"
+              }
+            ]
+          },
+          {
+            "id": 22,
+            "transcript": "find me 5 yoga studios in Austin",
+            "matched_capability": "run_pipeline",
+            "status": "in_progress",
+            "pipeline_run_id": 8,
+            "created_at": "2026-07-15T23:42:32.627436Z",
+            "completed_at": null,
+            "status_history": [
+              {
+                "at": "2026-07-15T23:42:32.627325+00:00",
+                "status": "received"
+              },
+              {
+                "at": "2026-07-15T23:42:34.093420+00:00",
+                "status": "received"
+              },
+              {
+                "at": "2026-07-15T23:42:34.104688+00:00",
+                "status": "acknowledged"
+              },
+              {
+                "at": "2026-07-15T23:42:34.109841+00:00",
+                "status": "dispatched"
+              },
+              {
+                "at": "2026-07-15T23:42:34.130705+00:00",
+                "status": "in_progress"
+              }
+            ]
+          },
+          {
+            "id": 21,
+            "transcript": "show past voice commands",
+            "matched_capability": "list_command_history",
+            "status": "completed",
+            "pipeline_run_id": null,
+            "created_at": "2026-07-15T23:42:29.718378Z",
+            "completed_at": "2026-07-15T23:42:31.309397Z",
+            "status_history": [
+              {
+                "at": "2026-07-15T23:42:29.718254+00:00",
+                "status": "received"
+              },
+              {
+                "at": "2026-07-15T23:42:31.291576+00:00",
+                "status": "received"
+              },
+              {
+                "at": "2026-07-15T23:42:31.298709+00:00",
+                "status": "acknowledged"
+              },
+              {
+                "at": "2026-07-15T23:42:31.304061+00:00",
+                "status": "dispatched"
+              },
+              {
+                "at": "2026-07-15T23:42:31.309386+00:00",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "id": 20,
+            "transcript": "what can you do compass",
+            "matched_capability": "list_capabilities",
+            "status": "completed",
+            "pipeline_run_id": null,
+            "created_at": "2026-07-15T23:42:26.893471Z",
+            "completed_at": "2026-07-15T23:42:28.430759Z",
+            "status_history": [
+              {
+                "at": "2026-07-15T23:42:26.893351+00:00",
+                "status": "received"
+              },
+              {
+                "at": "2026-07-15T23:42:28.404924+00:00",
+                "status": "received"
+              },
+              {
+                "at": "2026-07-15T23:42:28.422655+00:00",
+                "status": "acknowledged"
+              },
+              {
+                "at": "2026-07-15T23:42:28.426766+00:00",
+                "status": "dispatched"
+              },
+              {
+                "at": "2026-07-15T23:42:28.430745+00:00",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "id": 19,
+            "transcript": "how's my quota",
+            "matched_capability": "check_quota_status",
+            "status": "completed",
+            "pipeline_run_id": null,
+            "created_at": "2026-07-15T23:42:24.014232Z",
+            "completed_at": "2026-07-15T23:42:25.571915Z",
+            "status_history": [
+              {
+                "at": "2026-07-15T23:42:24.014096+00:00",
+                "status": "received"
+              },
+              {
+                "at": "2026-07-15T23:42:25.535306+00:00",
+                "status": "received"
+              },
+              {
+                "at": "2026-07-15T23:42:25.549787+00:00",
+                "status": "acknowledged"
+              },
+              {
+                "at": "2026-07-15T23:42:25.556766+00:00",
+                "status": "dispatched"
+              },
+              {
+                "at": "2026-07-15T23:42:25.571903+00:00",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "id": 18,
+            "transcript": "list my pipelines",
+            "matched_capability": "list_recent_pipelines",
+            "status": "completed",
+            "pipeline_run_id": null,
+            "created_at": "2026-07-15T23:42:21.440506Z",
+            "completed_at": "2026-07-15T23:42:22.683331Z",
+            "status_history": [
+              {
+                "at": "2026-07-15T23:42:21.440111+00:00",
+                "status": "received"
+              },
+              {
+                "at": "2026-07-15T23:42:22.663649+00:00",
+                "status": "received"
+              },
+              {
+                "at": "2026-07-15T23:42:22.671882+00:00",
+                "status": "acknowledged"
+              },
+              {
+                "at": "2026-07-15T23:42:22.677021+00:00",
+                "status": "dispatched"
+              },
+              {
+                "at": "2026-07-15T23:42:22.683317+00:00",
+                "status": "completed"
+              }
+            ]
+          }
+        ],
+        "total": 8,
+        "offset": 0,
+        "limit": 50
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/crm/disconnect",
+      "status": 200,
+      "ok": true,
+      "expected": [
+        200
+      ],
+      "note": "crm_disconnect",
+      "ms": 58.2,
+      "body": {
+        "disconnected": false
+      }
+    }
+  ]
+}
